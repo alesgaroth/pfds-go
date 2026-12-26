@@ -68,3 +68,7 @@ func (t *RbTreeMap[K,V]) Data() interfaces.MapEntry[K,V] {
 func (t *RbTreeMap[K, V])	Sequence() interfaces.Stack[interfaces.MapEntry[K, V]] {
 	return Sequence(t)
 }
+
+func (t *RbTreeMap[K, V]) Count() int {
+	return (*RbTree[MapEntry[K, V]])(t).Count()
+}

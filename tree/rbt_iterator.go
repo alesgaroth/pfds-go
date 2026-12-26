@@ -1,6 +1,8 @@
 package tree
 
 import (
+	"fmt"
+
 	"github.com/alesgaroth/pfds-go/interfaces"
 	"github.com/alesgaroth/pfds-go/list"
 )
@@ -29,7 +31,7 @@ func (seq *RbSeq[T]) Head() T {
 		return t
 	}
 	t := seq.stack.Head()
-	return t.data // panic if we somehow got a nil
+	return t.data
 }
 func (seq *RbSeq[T]) Tail() interfaces.Stack[T] {
 	if seq.IsEmpty() {
@@ -79,4 +81,8 @@ func (t *RbSeq[T]) GetEmpty() interfaces.Stack[T] {
 }
 func (t *RbSeq[T]) Cons(value T) interfaces.Stack[T] {
 	return list.Prepend[T](value, t)
+}
+
+func (t *RbSeq[T]) String() string {
+	return fmt.Sprintf("[_]%v", t.stack)
 }

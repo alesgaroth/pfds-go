@@ -1,6 +1,8 @@
 package list
 
 import (
+	"fmt"
+
 	"github.com/alesgaroth/pfds-go/interfaces"
 )
 
@@ -48,4 +50,7 @@ func Length[T any](s interfaces.Stack[T]) int {
 		s = s.Tail()
 	}
 	return k
+}
+func (l *List[T])String() string {
+	return fmt.Sprintf(" {%v:%v}", l.data, l.next)
 }
