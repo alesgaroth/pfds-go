@@ -1,6 +1,8 @@
 package tree
 
 import (
+	"fmt"
+
 	"github.com/alesgaroth/pfds-go/interfaces"
 	"github.com/alesgaroth/pfds-go/list"
 )
