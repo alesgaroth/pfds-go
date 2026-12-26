@@ -100,3 +100,7 @@ func (t *BsSeq[T]) GetEmpty() interfaces.Stack[T] {
 func (t *BsSeq[T]) Cons(value T) interfaces.Stack[T] {
 	return list.Prepend[T](value, t)
 }
+
+func (t *BsSeq[T]) String() string {
+	return fmt.Sprintf("[-]%v", t.stack)
+}
