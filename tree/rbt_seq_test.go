@@ -1,14 +1,13 @@
 package tree
 
 import (
-	"github.com/alesgaroth/pfds-go/interfaces"
 	"testing"
 )
 
 //
 
 func TestSeq(t *testing.T) {
-	var currDir interfaces.Map[OrderedString, uint64] = EmptyRbTreeMap[OrderedString, uint64]()
+	var currDir *RbTreeMap[OrderedString, uint64] = EmptyRbTreeMap[OrderedString, uint64]()
 	currDir = currDir.Bind(".", 0)
 	currDir = currDir.Bind("..", 0)
 	items := currDir.Sequence()

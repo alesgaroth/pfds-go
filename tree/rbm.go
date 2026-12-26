@@ -24,10 +24,10 @@ func EmptyRbTreeMap[K Ordered[K], V comparable]() *RbTreeMap[K, V] {
 	return nil
 }
 
-func (t *RbTreeMap[K, V]) EmptyMap() interfaces.Map[K, V] {
+func (t *RbTreeMap[K, V]) EmptyMap() interfaces.Map[K, V, *RbTreeMap[K, V]] {
 	return nil
 }
-func (t *RbTreeMap[K, V]) Bind(key K, val V) interfaces.Map[K, V] {
+func (t *RbTreeMap[K, V]) Bind(key K, val V) *RbTreeMap[K, V] {
 	rb := (*RbTree[MapEntry[K, V]])(t)
 	set := rb.Insert(MapEntry[K, V]{key, val})
 	rb = set.(*RbTree[MapEntry[K, V]])

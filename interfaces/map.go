@@ -3,10 +3,10 @@ package interfaces
 type Key any
 type Value any
 
-type Map[K, V any] interface {
-	EmptyMap() Map[K, V]
+type Map[K, V any, Self any] interface {
+	EmptyMap() Self
 	IsEmpty() bool
-	Bind(K, V) Map[K, V]
+	Bind(K, V) Self
 	Lookup(K) (V, error)
 	Sequence() Stack[MapEntry[K, V]]
 }

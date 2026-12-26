@@ -22,7 +22,7 @@ type TreeMap[K Ordered[K], V comparable] struct {
 	data        MapEntry[K, V]
 }
 
-func (l *TreeMap[K, V]) EmptyMap() interfaces.Map[K, V] {
+func (l *TreeMap[K, V]) EmptyMap() interfaces.Map[K, V, TreeMap[K, V]] {
 	return nil
 }
 
@@ -64,7 +64,7 @@ func (t *TreeMap[K, V]) IsEmpty() bool {
 	return t == nil
 }
 
-func (t *TreeMap[K, V]) Bind(key K, val V) (retval interfaces.Map[K, V]) {
+func (t *TreeMap[K, V]) Bind(key K, val V) (retval *TreeMap[K, V]) {
 	defer func() {
 		if r := recover(); r != nil {
 			if r == alreadyThere {
