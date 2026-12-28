@@ -59,7 +59,7 @@ func skipToFirstPositive[T Ordered[T]](positive, negative interfaces.Stack[T]) (
 		if j.Eq(k) {
 			positive = positive.Tail()
 		} else if j.Lt(k) { // negative is ahead of positive
-			return positive, negative	
+			return positive, negative
 		} else { // positive is ahead of negative
 			negative = negative.Tail()
 		}
@@ -70,25 +70,25 @@ func seqDiff[T Ordered[T]](positive, negative interfaces.Stack[T]) interfaces.St
 	positive, negative = skipToFirstPositive(positive, negative)
 	if negative.IsEmpty() {
 		return positive
-	} else if positive.IsEmpty()  {
+	} else if positive.IsEmpty() {
 		return positive.GetEmpty()
 	} else {
 		return &sDiff[T]{positive, negative}
 	}
 }
-func (s*sDiff[T])GetEmpty() interfaces.Stack[T] {
+func (s *sDiff[T]) GetEmpty() interfaces.Stack[T] {
 	return list.EmptyList[T]()
 }
-func (s*sDiff[T])IsEmpty() bool {
+func (s *sDiff[T]) IsEmpty() bool {
 	return s.positive.IsEmpty()
 }
-func (s*sDiff[T])Cons(t T) interfaces.Stack[T] {
+func (s *sDiff[T]) Cons(t T) interfaces.Stack[T] {
 	return list.Prepend[T](t, s)
 }
-func (s*sDiff[T])Head() T {
+func (s *sDiff[T]) Head() T {
 	return s.positive.Head()
 }
-func (s*sDiff[T])Tail() interfaces.Stack[T] {
+func (s *sDiff[T]) Tail() interfaces.Stack[T] {
 	return seqDiff(s.positive.Tail(), s.negative)
 }
 

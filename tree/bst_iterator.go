@@ -11,6 +11,7 @@ type AbsTree[T any] interface {
 	Left() AbsTree[T]
 	Right() AbsTree[T]
 	Data() T
+	IsEmpty() bool
 }
 
 type BsSeq[T any] struct {
@@ -27,12 +28,11 @@ func (t *Tree[T]) Data() T {
 	return t.data
 }
 
-
-func (t *Tree[T])Sequence() interfaces.Stack[T] {
+func (t *Tree[T]) Sequence() interfaces.Stack[T] {
 	return Sequence(t)
 }
 func Sequence[T any](t AbsTree[T]) interfaces.Stack[T] {
-	if t == nil {
+	if t == nil || t.IsEmpty() {
 		return nil //list.EmptyList[T]()
 	}
 	var stack interfaces.Stack[AbsTree[T]] = list.EmptyList[AbsTree[T]]()

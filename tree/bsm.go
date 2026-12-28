@@ -105,20 +105,20 @@ func (t *TreeMap[K, V]) bnd(last *TreeMap[K, V], key K, val V) *TreeMap[K, V] {
 }
 
 // first let's be able to sequence the map
-func (t *TreeMap[K,V]) Left() AbsTree[interfaces.MapEntry[K,V]] {
-	if t == nil  || t.left == nil {
+func (t *TreeMap[K, V]) Left() AbsTree[interfaces.MapEntry[K, V]] {
+	if t == nil || t.left == nil {
 		return nil
 	}
 	return t.left
 }
-func (t *TreeMap[K,V]) Right() AbsTree[interfaces.MapEntry[K,V]] {
-	if t == nil  || t.right == nil {
+func (t *TreeMap[K, V]) Right() AbsTree[interfaces.MapEntry[K, V]] {
+	if t == nil || t.right == nil {
 		return nil
 	}
 	return t.right
 }
-func (t *TreeMap[K,V]) Data() interfaces.MapEntry[K,V] {
-	if t == nil  {
+func (t *TreeMap[K, V]) Data() interfaces.MapEntry[K, V] {
+	if t == nil {
 		return nil
 	}
 	return t.data
@@ -128,6 +128,6 @@ type KeySeq[T Ordered[T], V any] struct {
 	stack interfaces.Stack[interfaces.MapEntry[T, V]]
 }
 
-func (t *TreeMap[K, V])	Sequence() interfaces.Stack[interfaces.MapEntry[K, V]] {
+func (t *TreeMap[K, V]) Sequence() interfaces.Stack[interfaces.MapEntry[K, V]] {
 	return Sequence(t)
 }
