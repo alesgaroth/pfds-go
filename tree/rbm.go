@@ -24,7 +24,7 @@ func EmptyRbTreeMap[K Ordered[K], V comparable]() *RbTreeMap[K, V] {
 	return nil
 }
 
-func (t *RbTreeMap[K, V]) EmptyMap() interfaces.Map[K, V, *RbTreeMap[K, V]] {
+func (t *RbTreeMap[K, V]) EmptyMap() *RbTreeMap[K, V] {
 	return nil
 }
 func (t *RbTreeMap[K, V]) Bind(key K, val V) *RbTreeMap[K, V] {
